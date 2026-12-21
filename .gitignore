@@ -26,6 +26,7 @@ TestResults/
 *.binlog
 
 # Archivos temporales de Windows
+update.bat
 Thumbs.db
 Desktop.ini
 *.tmp
