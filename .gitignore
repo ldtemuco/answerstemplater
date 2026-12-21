@@ -1,0 +1,31 @@
+# Compilación y publicación de .NET
+[Bb]in/
+[Oo]bj/
+artifacts/
+[Pp]ublish/
+*_wpftmp.csproj
+
+# Archivos compilados de AnswersTemplater
+/Aplicacion/AnswersTemplater.exe
+/Aplicacion/AnswersTemplater.dll
+/Aplicacion/AnswersTemplater.deps.json
+/Aplicacion/AnswersTemplater.runtimeconfig.json
+/Aplicacion/AnswersTemplater.pdb
+
+# Configuración local de Visual Studio
+.vs/
+*.user
+*.suo
+*.rsuser
+*.sln.docstates
+
+# Pruebas y registros
+TestResults/
+*.trx
+*.log
+*.binlog
+
+# Archivos temporales de Windows
+Thumbs.db
+Desktop.ini
+*.tmp

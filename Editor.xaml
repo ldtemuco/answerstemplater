@@ -1,0 +1,63 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="AnswersTemplater.Editor" Title="Generador de Hojas de Respuestas ·   Configuración" Width="460" MinWidth="410" MinHeight="440" Height="760" Background="#FAFCFE" Foreground="#17334A" FontSize="14" Language="es-CL">
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="#EAF1F6" Padding="18,12">
+            <StackPanel>
+                <TextBlock x:Name="Status" TextWrapping="Wrap" Margin="0,0,0,9"/>
+                <DockPanel>
+                    <Button Content="Vista previa" Click="OpenPreview" Background="#FF1F4D8A" Foreground="White" Margin="0,0,10,0"/>
+                    <Button x:Name="Save" Content="Exportar Plantillas" Click="Export" Background="#086962" Foreground="White"/>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="22,16">
+                <TextBlock Text="DATOS DE LA HOJA" FontSize="23" FontWeight="SemiBold"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="155"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,12,0">
+                        <TextBlock Style="{StaticResource Label}" Text="Título"/>
+                        <TextBox x:Name="Heading" Text="ENSAYO"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Style="{StaticResource Label}" Text="Fecha"/>
+                        <DatePicker x:Name="Date" Height="32"/>
+                    </StackPanel>
+                </Grid>
+                <TextBlock Style="{StaticResource Label}" Text="Evaluación   ·   hasta 30 caracteres"/>
+                <ComboBox x:Name="Exam" IsEditable="True" Height="33" VerticalContentAlignment="Center"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="1.6*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,12,0">
+                        <TextBlock Style="{StaticResource Label}" Text="Forma"/>
+                        <TextBox x:Name="Form" MaxLength="3" Text="001"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                        <TextBlock Style="{StaticResource Label}" Text="Preguntas"/>
+                        <TextBox x:Name="Count" MaxLength="2" Text="60"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Style="{StaticResource Label}" Text="Color de impresión"/>
+                        <DockPanel>
+                            <Button x:Name="Swatch" Width="34" Click="Pick" ToolTip="Elegir color" Margin="0,0,6,0"/>
+                            <TextBox x:Name="Ink" Text="#ED6928" MaxLength="7"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Grid>
+                <Separator Margin="0,20,0,14"/>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Click="Randomize" Content="Generar al azar"/>
+                    <TextBlock Text="CLAVE DE RESPUESTAS" FontSize="19" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                </DockPanel>
+                <TextBlock Margin="0,7,0,14" Text="Selecciona una letra por pregunta. Puedes editar la clave aleatoria." TextWrapping="Wrap"/>
+                <UniformGrid x:Name="Answers" Columns="3"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

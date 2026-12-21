@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- Configuración del proyecto -->
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<ApplicationIcon>Assets\Icons\app.ico</ApplicationIcon>
+		<UseWPF>true</UseWPF>
+		<UseWindowsForms>true</UseWindowsForms>
+		<EnableWindowsTargeting>true</EnableWindowsTargeting>
+		<SelfContained>false</SelfContained>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<!-- Recursos -->
+	<ItemGroup>
+		<EmbeddedResource Include="Templater.json" />
+
+		<None Remove="Assets\Fonts\Roboto-Bold.ttf" />
+		<Resource Include="Assets\Fonts\Roboto-Bold.ttf" />
+
+		<None Remove="Assets\Icons\app.ico" />
+		<Resource Include="Assets\Icons\app.ico" />
+
+		<None Remove="Assets\Images\Splash.png" />
+		<Resource Include="Assets\Images\Splash.png" />
+	</ItemGroup>
+
+	<!-- Dependencias NuGet -->
+	<ItemGroup>
+		<PackageReference Include="ClosedXML" Version="0.105.1" />
+	</ItemGroup>
+
+</Project>
